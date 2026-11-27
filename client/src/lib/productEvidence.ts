@@ -419,6 +419,15 @@ export const publicProjectEvidence: readonly PublicProjectEvidence[] = [
     action: "Inspect the Olostep reference workflow",
     signals: ["Bounded polling + read retries", "Checkpoint-based recovery", "Partial-result reconciliation", "Nine offline scenarios", "Sanitized live evidence", "Recorded walkthrough"],
   },
+  {
+    index: "17", slug: "inngest-run-integrity-audit", name: "Run Integrity Audit for Inngest",
+    type: "DURABLE EXECUTION + FAULT INJECTION",
+    stack: "Python · Inngest self-hosted · Postgres · Redis · SQLite",
+    detail: "A fault-injection kit and read-only reconciler that checks whether every acknowledged event became exactly one run. Crashes, pauses and outages run against a real local Inngest server; replays need a second person to approve the exact plan.",
+    source: "https://github.com/Amyvdev1/inngest-run-integrity-audit",
+    action: "Inspect the Run Integrity Audit",
+    signals: ["Real self-hosted server", "Four failure buckets", "Read-only reconciler + MCP tool", "Digest-bound replay approval", "Measured, including non-reproductions"],
+  },
 ] as const;
 
 export const liveReviewTopics: readonly LiveReviewTopic[] = [

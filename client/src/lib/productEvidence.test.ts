@@ -43,4 +43,10 @@ describe("career evidence positioning", () => {
       "Visible fallback behavior"
     );
   });
+
+  it("lists the Run Integrity Audit with its own source and honest signals", () => {
+    const audit = publicProjectEvidence.find(project => project.slug === "inngest-run-integrity-audit");
+    expect(audit?.source).toBe("https://github.com/Amyvdev1/inngest-run-integrity-audit");
+    expect(audit?.signals).toContain("Measured, including non-reproductions");
+  });
 });

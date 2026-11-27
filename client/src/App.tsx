@@ -33,6 +33,7 @@ function Router() {
         <Route path="/signal-lab" component={SignalLab} />
         <Route path="/projects/webhook-trust-lab" component={ReliabilityStudy} />
         <Route path="/projects/olostep-integration-reliability-lab" component={ReliabilityStudy} />
+        <Route path="/projects/inngest-run-integrity-audit" component={ReliabilityStudy} />
         <Route path="/projects/:slug" component={DemoPage} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
