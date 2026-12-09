@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Amy Villa’s BLACKOUT case study: identical timeouts, opposite SQLite outcomes, and evidence for a safer retry decision." />
+    <title>BLACKOUT · Recovery engineering — Amy V.</title>
+    <style>
+      :root{color-scheme:dark;background:#08111f;color:#f0ece4;font:17px/1.65 system-ui,sans-serif}
+      *{box-sizing:border-box}
+      body{margin:0}
+      a{color:#f0cd92;text-underline-offset:.24em}
+      a:focus-visible{outline:2px solid #f0cd92;outline-offset:5px}
+      header,main,footer{max-width:1040px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+      header,footer{padding-block:20px;font-size:.8rem;color:#bdc9dd}
+      header nav,.actions{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}
+      header nav{justify-content:space-between}
+      main{padding-block:clamp(36px,7vw,86px) 40px}
+      .eyebrow{color:#f0cd92;font:600 .75rem/1.6 ui-monospace,monospace;letter-spacing:.1em;margin:0 0 16px}
+      h1,h2{font-family:Georgia,serif;line-height:1.12;margin:0}
+      h1{font-size:clamp(2.6rem,7.2vw,5rem);letter-spacing:-.045em;max-width:15ch}
+      h2{font-size:clamp(1.65rem,4vw,2.5rem)}
+      .lead{max-width:61ch;color:#cbd6e8;font-size:clamp(1rem,2.2vw,1.2rem)}
+      .primary{display:inline-block;padding:10px 16px;background:#f0cd92;color:#112039;font-weight:700;text-decoration:none}
+      section{margin-top:48px;padding-top:28px;border-top:1px solid #39485d}
+      .outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+      .outcomes div{background:#111d32;border:1px solid #39485d;padding:16px 20px}
+      dt{color:#cbd6e8;font-size:.85rem}
+      dd{margin:4px 0 0;font:600 1.4rem/1.35 ui-monospace,monospace}
+      .boundary{color:#bdc9dd;font-size:.88rem;max-width:72ch}
+      @media(max-width:540px){.outcomes{grid-template-columns:1fr}section{margin-top:34px}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Portfolio">
+        <a href="/#work">← Portfolio</a>
+        <a href="/recruiter-proof#blackout">Recruiter evidence ↗</a>
+      </nav>
+    </header>
+    <main>
+      <p class="eyebrow">BLACKOUT / KIROWEEN 2026</p>
+      <h1>The same timeout, two different outcomes.</h1>
+      <p class="lead">A recovery drill built with Python, SQLite, and Kiro. A fictional applicant sees the same timeout in two runs. What matters for a retry is what the receiver actually saved.</p>
+      <div class="actions">
+        <a class="primary" href="https://amyvdev1.github.io/blackout-kiroween/exhibit/verify.html">Try the recovery exercise ↗</a>
+        <a href="https://github.com/Amyvdev1/blackout-kiroween">Explore the source ↗</a>
+      </div>
+      <section aria-labelledby="outcomes">
+        <h2 id="outcomes">Verify before you retry</h2>
+        <dl class="outcomes">
+          <div><dt>Interrupted before commit</dt><dd>0 matching rows</dd></div>
+          <div><dt>Interrupted after commit</dt><dd>1 matching row</dd></div>
+        </dl>
+        <p>An independent SQLite read checks both outcomes. A matching receipt establishes that the application arrived, not that it was approved. The timeout message establishes neither.</p>
+      </section>
+      <section aria-labelledby="evidence">
+        <h2 id="evidence">Reproduce the result</h2>
+        <p>The <a href="https://github.com/Amyvdev1/blackout-kiroween/blob/04171a05/.kiro/evidence/pi-id-map.md">requirement-to-test map</a> traces the identical timeout to E40, the two row counts to E44 and E45, and the independent read to E49–E53. The <a href="https://github.com/Amyvdev1/blackout-kiroween/blob/04171a05/README.md#reproduce-the-headline-about-one-minute-no-installs">pinned README</a> shows how to rerun the experiment.</p>
+        <p class="boundary">This independent hackathon project uses fictional applications and local records. It does not verify real applications or establish production recovery guarantees.</p>
+      </section>
+    </main>
+    <footer>Independent engineering by Amy Villa.</footer>
+  </body>
+</html>

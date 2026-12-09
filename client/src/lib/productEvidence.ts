@@ -11,6 +11,7 @@ export type PublicProjectEvidence = {
   stack: string;
   detail: string;
   source: string;
+  caseStudyPath?: string;
   action: string;
   signals: readonly string[];
 };
@@ -427,6 +428,16 @@ export const publicProjectEvidence: readonly PublicProjectEvidence[] = [
     source: "https://github.com/Amyvdev1/inngest-run-integrity-audit",
     action: "Inspect the Run Integrity Audit",
     signals: ["Real self-hosted server", "Four failure buckets", "Read-only reconciler + MCP tool", "Digest-bound replay approval", "Measured, including non-reproductions"],
+  },
+  {
+    index: "18", slug: "blackout", name: "BLACKOUT",
+    type: "RECOVERY ENGINEERING",
+    stack: "Python · SQLite · Kiro",
+    detail: "Same timeout: zero rows before commit, one after. Check the receipt before retrying.",
+    source: "https://github.com/Amyvdev1/blackout-kiroween",
+    caseStudyPath: "/project-media/blackout/index.html",
+    action: "Inspect BLACKOUT source",
+    signals: ["Commit boundary", "Independent SQLite read", "Kiroween 2026"],
   },
 ] as const;
 

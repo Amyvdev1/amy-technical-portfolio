@@ -56,7 +56,8 @@ const projects = [
     name: project.name,
     description: project.detail,
     stack: project.stack,
-    href: `/projects/${project.slug}`,
+    href: project.caseStudyPath ?? `/projects/${project.slug}`,
+    staticCase: Boolean(project.caseStudyPath),
     code: "PUBLIC CODE SAMPLE",
   })),
   {
@@ -66,6 +67,7 @@ const projects = [
     description: "A focused interactive study for making task ownership, approval moments, and state changes easy to understand.",
     stack: "React · TypeScript · Workflow design",
     href: "/projects/relayops",
+    staticCase: false,
     code: "INTERACTIVE STUDY",
   },
 ];
@@ -257,14 +259,17 @@ export default function Home() {
           <div className="deck-topbar"><p><i /> INSPECTABLE TECHNICAL WORK</p><span>{String(projects.length).padStart(2, "0")} INDEPENDENT STUDIES</span></div>
           <div className="deck-heading"><h2>Work that makes<br /><em>the signal useful.</em></h2><p>Start with SignalOS: contract review, recovery, agent approval and one evidence trail. Explore API tooling, economics, research provenance and onboarding below. Each study links to code, tests and implementation boundaries.</p></div>
           <div className="system-cards">
-            {projects.map((project, index) => (
-              <Link href={project.href} className={`system-card card-${index + 1}`} key={project.name}>
-                <div className="card-top"><span>EXHIBIT / {project.id}</span><i><b /></i><span>{project.code}</span></div>
-                <div className="card-field" aria-hidden="true"><div className="card-field-grid" /><i /><i /><i /><b><span>{project.id}</span></b><div className="card-coordinates">SYS.{project.id}<br />READY</div></div>
-                <div className="card-copy"><p>{project.kind}</p><h3>{project.name}<ArrowUpRight size={21} /></h3><span>{project.description}</span></div>
-                <div className="card-bottom"><span>{project.stack}</span><b>OPEN STUDY <MoveRight size={16} /></b></div>
-              </Link>
-            ))}
+            {projects.map((project, index) => {
+              const CardLink = project.staticCase ? "a" : Link;
+              return (
+                <CardLink href={project.href} className={`system-card card-${index + 1}`} key={project.name}>
+                  <div className="card-top"><span>EXHIBIT / {project.id}</span><i><b /></i><span>{project.code}</span></div>
+                  <div className="card-field" aria-hidden="true"><div className="card-field-grid" /><i /><i /><i /><b><span>{project.id}</span></b><div className="card-coordinates">SYS.{project.id}<br />READY</div></div>
+                  <div className="card-copy"><p>{project.kind}</p><h3>{project.name}<ArrowUpRight size={21} /></h3><span>{project.description}</span></div>
+                  <div className="card-bottom"><span>{project.stack}</span><b>OPEN STUDY <MoveRight size={16} /></b></div>
+                </CardLink>
+              );
+            })}
           </div>
         </section>
 

@@ -24,8 +24,9 @@ import {
 import { Link } from "wouter";
 
 function ProofCard({ card }: { card: PublicProjectEvidence }) {
+  const CaseLink = card.caseStudyPath ? "a" : Link;
   return (
-    <article className="recruiter-proof-card">
+    <article className="recruiter-proof-card" id={card.slug}>
       <div className="proof-card-top">
         <span>PROOF / {card.index}</span>
         <i />
@@ -54,9 +55,9 @@ function ProofCard({ card }: { card: PublicProjectEvidence }) {
       >
         {card.action} <ExternalLink size={15} />
       </a>
-      <Link href={`/projects/${card.slug}`} className="proof-card-link">
+      <CaseLink href={card.caseStudyPath ?? `/projects/${card.slug}`} className="proof-card-link">
         Explore the case study <ArrowUpRight size={15} />
-      </Link>
+      </CaseLink>
     </article>
   );
 }
