@@ -19,3 +19,25 @@
 .agentplace-reference { margin-top: 20px; }
 @media(max-width: 760px) { .agentplace-recognition { grid-template-columns: 1fr; } }
 @media(max-width: 400px) { .agentplace-documents { grid-template-columns: 1fr; } }
+/* Editorial recognition panel, aligned with the Signal Gallery palette. */
+.engine-experience .agentplace-recognition { background: #0a111b; padding: 96px max(6vw,24px); gap: 72px; align-items: center; border-color: #c3a97926; }
+.agentplace-recognition > * { min-width: 0; }
+.engine-experience .agentplace-recognition h2 { font-family: 'DM Sans', Arial, sans-serif; font-size: clamp(32px,3.6vw,52px); font-weight: 500; line-height: 1.12; letter-spacing: -.045em; margin: 22px 0 28px; }
+.engine-experience .agentplace-recognition h2 em { display: inline-block; font-family: Georgia,serif; font-size: 1.05em; color: #cdb889; }
+.engine-experience .agentplace-kicker { font-size: 10px; letter-spacing: .18em; color: #cdb889; }
+.engine-experience .agentplace-recognition-intro > p:not(.agentplace-kicker) { font-size: 14px; line-height: 1.85; color: #aeb7c3; max-width: 49ch; }
+.engine-experience .agentplace-facts { gap: 20px; padding-top: 22px; border-top: 1px solid #ffffff14; }
+.engine-experience .agentplace-facts span { padding: 0; border: 0; font-size: 11px; color: #cdb889; }
+.engine-experience .agentplace-proof-panel { padding: 36px; background: linear-gradient(145deg,#ffffff05,#ffffff01); border: 1px solid #cdb88924; border-radius: 4px; }
+.engine-experience .agentplace-proof-panel blockquote { font: 400 clamp(20px,1.9vw,26px)/1.55 Georgia,serif; letter-spacing: -.015em; color: #e6e0d5; padding: 0; border: 0; margin: 0 0 25px; }
+.engine-experience .agentplace-attribution { font-size: 12px; color: #e6e0d5; margin-bottom: 30px; }
+.engine-experience .agentplace-attribution span { color: #8f9baa; font-size: 11px; }
+.engine-experience .agentplace-documents { display: block; border-top: 1px solid #ffffff16; }
+.engine-experience .agentplace-documents a { display: grid; grid-template-columns: 1fr auto; gap: 7px 16px; padding: 20px 0; border: 0; border-bottom: 1px solid #ffffff16; background: transparent; }
+.engine-experience .agentplace-documents a span { grid-column: 1 / -1; font-size: 9px; letter-spacing: .14em; }
+.engine-experience .agentplace-documents a strong { font-size: 13px; font-weight: 500; }
+.engine-experience .agentplace-documents a small { font-size: 10px; color: #8995a3; }
+.engine-experience .agentplace-documents a:hover strong { color: #e4c78e; }
+.engine-experience .agentplace-reference { font-size: 10px; line-height: 1.8; color: #82909f; }
+@media(max-width:1000px) { .engine-experience .agentplace-recognition { gap: 32px; padding: 64px 28px; } .engine-experience .agentplace-proof-panel { padding: 26px; } }
+@media(max-width:760px) { .engine-experience .agentplace-recognition { grid-template-columns: minmax(0,1fr); gap: 36px; padding: 56px 24px; } .engine-experience .agentplace-recognition-intro > p:not(.agentplace-kicker) { max-width: none; } .engine-experience .agentplace-documents a { grid-template-columns: 1fr; } }
