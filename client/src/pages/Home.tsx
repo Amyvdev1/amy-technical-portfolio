@@ -1,3 +1,4 @@
+import AgentplaceRecognition from "@/components/AgentplaceRecognition";
 import "./home-typography.css";
 import ReviewPaths from "@/components/ReviewPaths";
 import { publicProjectEvidence } from "@/lib/productEvidence";
@@ -224,6 +225,7 @@ export default function Home() {
                     <a href="https://github.com/Amyvdev1" target="_blank" rel="noreferrer" className="button-quiet">EXPLORE GITHUB <Github size={15} /></a>
                   </div>
                 )}
+                <a className="agentplace-hero-proof" href="#agentplace-recognition">Agentplace CEO recommendation · Shipped AI agent ↗</a>
                 <div className="scene-tags">{scene.telemetry.map((tag) => <span key={tag}>{tag}</span>)}</div>
               </div>
             </section>
@@ -241,6 +243,8 @@ export default function Home() {
             <div className="engine-scroll-note"><span>SCROLL TO ADVANCE</span><ChevronDown size={16} /><span>{String(progressPercent).padStart(3, "0")}</span></div>
           </div>
         </section>
+
+        <AgentplaceRecognition />
 
         <section className="signal-manifesto">
           <div className="manifesto-marquee" aria-hidden="true"><div><span>FROM AMBIGUITY TO SIGNAL</span><i>✦</i><span>FROM AMBIGUITY TO SIGNAL</span><i>✦</i><span>FROM AMBIGUITY TO SIGNAL</span></div></div>

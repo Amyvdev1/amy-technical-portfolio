@@ -1,0 +1,21 @@
+.agentplace-hero-proof { display: inline-block; margin: 0 0 16px; color: #f0cb87; font: 500 13px/1.5 "DM Sans", Arial, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.agentplace-recognition { scroll-margin-top: 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 88px); padding: clamp(48px, 7vw, 108px) clamp(24px, 6vw, 100px); background: #101c2c; color: #f4eee4; border-top: 1px solid #bb985642; border-bottom: 1px solid #bb985642; }
+.agentplace-kicker { font: 600 11px/1.6 "DM Sans", Arial, sans-serif; letter-spacing: .13em; color: #e7c58b; }
+.agentplace-recognition h2 { font-size: clamp(30px, 3.5vw, 54px); line-height: 1.08; letter-spacing: -.035em; margin: 20px 0 28px; }
+.agentplace-recognition h2 em { color: #e7c58b; font-weight: 400; }
+.agentplace-recognition-intro > p:not(.agentplace-kicker) { font: 400 16px/1.75 "DM Sans", Arial, sans-serif; color: #d2d8e0; max-width: 58ch; margin: 0 0 18px; }
+.agentplace-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.agentplace-facts span { border: 1px solid #e7c58b55; padding: 8px 12px; color: #ead7b7; font: 500 12px/1.4 "DM Sans", Arial, sans-serif; }
+.agentplace-proof-panel blockquote { margin: 0 0 20px; padding-left: 22px; border-left: 2px solid #e7c58b; font-size: clamp(20px, 2vw, 27px); line-height: 1.5; }
+.agentplace-attribution { font: 600 14px/1.6 "DM Sans", Arial, sans-serif; margin: 0 0 28px; }
+.agentplace-attribution span { color: #b9c3d1; font-weight: 400; }
+.agentplace-documents { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.agentplace-documents a { display: flex; flex-direction: column; gap: 13px; padding: 22px 18px; border: 1px solid #e7c58b55; background: #ffffff05; text-decoration: none; color: #f4eee4; }
+.agentplace-documents a:hover { background: #e7c58b12; border-color: #e7c58b; }
+.agentplace-documents a:focus-visible, .agentplace-hero-proof:focus-visible { outline: 3px solid #e7c58b; outline-offset: 5px; }
+.agentplace-documents span { font: 500 10px/1.5 "DM Sans", Arial, sans-serif; letter-spacing: .09em; color: #e7c58b; }
+.agentplace-documents strong { font: 600 15px/1.5 "DM Sans", Arial, sans-serif; }
+.agentplace-documents small, .agentplace-reference { font: 400 12px/1.7 "DM Sans", Arial, sans-serif; color: #bac4d2; }
+.agentplace-reference { margin-top: 20px; }
+@media(max-width: 760px) { .agentplace-recognition { grid-template-columns: 1fr; } }
+@media(max-width: 400px) { .agentplace-documents { grid-template-columns: 1fr; } }
