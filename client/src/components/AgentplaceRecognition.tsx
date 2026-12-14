@@ -17,7 +17,7 @@ export default function AgentplaceRecognition() {
         <p className="agentplace-attribution">Uladzislau Yanchanka<br /><span>CEO, Agentplace · Judge, Agent Games</span></p>
         <div className="agentplace-documents">
           <a href={root + "Agent_Games_Certificate_AG-MS-084_Amy_Villa.pdf"} target="_blank" rel="noreferrer"><span>01 / CERTIFICATE</span><strong>View completion certificate ↗</strong><small>Original issuer PDF</small></a>
-          <a href={root + "Agent_Games_Recommendation_AG-MS-084_Amy_Villa.pdf"} target="_blank" rel="noreferrer"><span>02 / RECOMMENDATION</span><strong>Read the CEO’s letter ↗</strong><small>Original signed recommendation</small></a>
+          <a href={root + "Agent_Games_Recommendation_AG-MS-084_Amy_Villa.pdf"} target="_blank" rel="noreferrer"><span>02 / RECOMMENDATION</span><strong>Read the CEO’s letter ↗</strong><small>Original CEO recommendation</small></a>
         </div>
         <p className="agentplace-reference">Issued December 10, 2026 · Reference AG-MS-084<br />Agent Games: Main Street Edition · December 4–7, 2026</p>
       </div>
